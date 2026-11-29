@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6d5">
+<title>Love Game ♡ Uma aventura até você</title>
+<style>
+:root{--pink:#ffb6d5;--hot:#ff5b9d;--deep:#7b2859;--cream:#fff8fc;--lilac:#d9c5ff;--ink:#572444}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 15%,#fff 0 3%,transparent 4%),linear-gradient(145deg,#ffe6f1,#f5eaff 55%,#ffd9e8);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:0}.wrap{width:min(760px,92vw);margin:auto;padding:24px 0 56px}.top{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#9a4777}.pixel{font-family:monospace;letter-spacing:.04em}.hud{background:#fff9;border:2px solid white;border-radius:14px;padding:10px 14px;box-shadow:0 4px 0 #e8a4c7;display:flex;justify-content:space-between;gap:12px}.game-card{margin:24px 0;background:#fffafdf0;border:3px solid white;border-radius:28px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 0 #eab1d0,0 18px 35px #a94d7b20;position:relative;overflow:hidden}.screen{display:none;text-align:center;animation:appear .45s ease}.screen.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}.eyebrow{font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;color:#b64d83;font-weight:800}.hero-heart{font-size:clamp(76px,17vw,120px);line-height:1.3;filter:drop-shadow(0 7px 0 #ffc0da);animation:beat 1.3s infinite}.pixel-heart{display:inline-block;image-rendering:pixelated}@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}h1{font-size:clamp(2rem,7vw,3.7rem);line-height:1.05;margin:12px 0;color:#b63778}h2{font-size:clamp(1.5rem,5vw,2.3rem);margin:10px 0 14px}p{line-height:1.7;font-size:1.02rem}.sub{color:#925b7b}.btn{background:linear-gradient(135deg,#ff70ad,#ed4b92);color:white;padding:14px 23px;border-radius:13px;font-weight:900;box-shadow:0 5px 0 #b93472;transition:transform .15s;display:inline-block;margin:6px}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b93472}.btn.secondary{background:#fff;color:#b63778;border:2px solid #ffc1dc;box-shadow:0 4px 0 #f2c2d9}.progress{height:9px;background:#f6d8e7;border-radius:20px;overflow:hidden;margin:18px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8bbd,#b79aff);transition:width .3s}.choices{display:grid;gap:10px;max-width:440px;margin:20px auto}.choice{background:#fff;border:2px solid #f4c4dc;border-radius:14px;padding:13px;color:var(--ink);font-weight:750}.choice:hover,.choice:focus{background:#fff0f7;border-color:#ef70a9}.feedback{min-height:28px;color:#b63778;font-weight:800}.collect-area{height:210px;position:relative;background:linear-gradient(#fff1f8,#f3eaff);border:2px dashed #e8a3c5;border-radius:18px;overflow:hidden;margin:20px 0}.collect-heart{position:absolute;font-size:34px;background:none;padding:0;animation:bob 1.4s ease-in-out infinite alternate;filter:drop-shadow(0 3px 0 #efb1d0)}@keyframes bob{to{transform:translateY(-8px) rotate(8deg)}}.meter{font-weight:900;color:#b63778}.letter{background:#fff;border:2px solid #f6c8df;border-radius:18px;text-align:left;padding:clamp(18px,4vw,30px);box-shadow:inset 0 0 0 5px #fff5fa}.letter p{white-space:normal;margin:0 0 16px}.letter .signoff{text-align:center;font-weight:900;color:#c13f80;font-size:1.15rem}.final-title{color:#bd3478}.small{font-size:.84rem}.footer{text-align:center;color:#a45c83;font-size:.8rem}.heart-rain{position:fixed;inset:0;pointer-events:none;z-index:10;overflow:hidden}.fall{position:absolute;top:-50px;animation:fall linear forwards;filter:drop-shadow(0 2px 2px #bd347833)}@keyframes fall{to{transform:translateY(115vh) rotate(540deg);opacity:.1}}.confetti{position:absolute;inset:0;pointer-events:none}.note{background:#fff0f7;border-radius:12px;padding:12px;font-size:.9rem}.hidden{display:none!important}@media(max-width:480px){.wrap{padding-top:15px}.game-card{border-radius:22px}.hud{font-size:.75rem}.btn{width:100%;margin:7px 0}.collect-area{height:190px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="heart-rain" id="rain" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="top"><span class="pixel">♡ LOVE GAME ♡</span><span>feito com amor</span></div>
+  <div class="hud"><span id="levelLabel">LEVEL 1 / 4</span><span>♥ <span id="score">0</span> pontos</span></div>
+  <div class="progress"><span id="progress"></span></div>
+  <main class="game-card">
+    <section class="screen active" id="s1">
+      <div class="eyebrow">player 1 · meu amor</div>
+      <div class="hero-heart">💗</div>
+      <h1>Love Game</h1>
+      <p><strong>Uma aventura até você.</strong></p>
+      <p class="sub">Preparei uma surpresinha para você. Complete cada fase e descubra a conquista final. Será que você consegue desbloquear meu coração? 👀</p>
+      <button class="btn" onclick="go(2)">COMEÇAR JOGO ▶</button>
+      <p class="small sub">♡ feito especialmente para você ♡</p>
+    </section>
+    <section class="screen" id="s2">
+      <div class="eyebrow">level 2 · missão dos corações</div><h2>Capture 5 corações! 💘</h2>
+      <p>Toque nos coraçõezinhos que aparecerem para carregar a barra do amor.</p>
+      <div class="meter">Corações encontrados: <span id="caught">0</span>/5</div>
+      <div class="collect-area" id="collectArea" aria-label="Área para coletar corações"></div>
+      <div class="feedback" id="collectFeedback">Você consegue, meu bem! ♡</div>
+      <button class="btn" id="collectContinue" onclick="go(3)" disabled>FASE CONCLUÍDA</button>
+    </section>
+    <section class="screen" id="s3">
+      <div class="eyebrow">level 3 · teste do coração</div><h2 id="questionTitle">Uma perguntinha… 💭</h2>
+      <p id="questionText">Qual é o segredo para passar por qualquer fase juntos?</p>
+      <div class="choices" id="choices"></div><div class="feedback" id="quizFeedback" aria-live="polite"></div>
+      <button class="btn hidden" id="quizContinue" onclick="go(4)">DESBLOQUEAR LEVEL FINAL ✨</button>
+    </section>
+    <section class="screen" id="s4">
+      <div class="eyebrow">level final · conquista desbloqueada</div>
+      <div class="hero-heart">💖</div>
+      <h1 class="final-title">Você chegou!</h1>
+      <p>Você desbloqueou a fase mais especial de todas…</p>
+      <div class="note">🏆 CONQUISTA DESBLOQUEADA: MEU CORAÇÃO É SEU</div>
+      <p>Prepare o coração e abra sua surpresa. 💌</p>
+      <button class="btn" onclick="revealLetter()">ABRIR MINHA SURPRESA 💌</button>
+      <div id="letterWrap" class="hidden">
+        <div class="letter" style="margin-top:22px">
+          <p>Meu bem, ultimamente temos discutido muitas coisas, e quero que possamos melhorar nessa questão. Eu sei que você espera uma comunicação mais clara, mas sabe o que acontece? Falar sobre sentimentos parece tão complicado e, às vezes, difícil de entender. Eu quero me abrir mais com você e expressar melhor o que penso e sinto. Não gosto de ficar mal com você, e estamos em uma situação em que essas mensagens têm se tornado recorrentes: “sim”, “tá bom”, “tá”, “ok”. São pequenas coisas que, com o tempo, acabam desgastando a gente. Por isso, quero que saiba que eu te amo muito e que quero sempre fazer o melhor por nós. ❤️</p>
+          <p>E, como já dizia uma música de que gosto muito: “Eu vejo meu reflexo em você”.</p>
+          <p>Por mais que tenhamos gostos, pensamentos e jeitos diferentes, no final, somos uma parte um do outro. Quando você estiver triste, eu vou tentar te trazer felicidade; quando estiver ansioso, kkkkk, vou te acalmar; e, quando estiver estressado (o que acontece sempre, né? KKKKK), vou te fazer meditar. 😂💗</p>
+          <p>Eu quero sempre ser sua companhia, mesmo que a distância esteja entre nós. Quero que você sinta que pode contar comigo, que pode conversar sobre o que sente e que não precisa guardar tudo para si. Quero aprender a me comunicar melhor com você, porque o que temos é importante demais para mim.</p>
+          <p class="signoff">Te amo muito! Eu já falei isso? Me perdi aqui KKKKKKK. 💗💗</p>
+        </div>
+        <p class="sub" style="text-align:center;margin-top:20px">♡ Fim do jogo… mas a nossa história continua. ♡</p>
+        <button class="btn secondary" onclick="extraRain()">MAIS CORAÇÕES! 💞</button>
+      </div>
+    </section>
+  </main>
+  <div class="footer">feito com carinho e um tantinho de pixels ♡</div>
+</div>
+<script>
+let points=0,caught=0,quizDone=false,rainTimer=null;
+const $=id=>document.getElementById(id);
+function go(n){
+ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+ $('s'+n).classList.add('active');$('levelLabel').textContent='LEVEL '+n+' / 4';$('progress').style.width=({1:0,2:33,3:66,4:100}[n])+'%';
+ if(n===2)initCollect();if(n===3)initQuiz();if(n===4)startRain(35);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function initCollect(){
+ const area=$('collectArea');area.innerHTML='';caught=0;$('caught').textContent='0';$('collectContinue').disabled=true;$('collectFeedback').textContent='Você consegue, meu bem! ♡';
+ const positions=[[10,15],[68,12],[39,48],[79,62],[20,68],[52,20],[7,48],[59,65]];
+ positions.forEach((pos,i)=>{let b=document.createElement('button');b.className='collect-heart';b.textContent=['💗','💖','💕','💘','💝','❤️','💓','💞'][i];b.style.left=pos[0]+'%';b.style.top=pos[1]+'%';b.setAttribute('aria-label','Coletar coração');b.onclick=()=>{if(b.disabled)return;b.disabled=true;b.style.opacity='.18';caught++;points+=10;$('caught').textContent=caught;$('score').textContent=points;if(caught>=5){$('collectFeedback').textContent='Missão concluída! Você coletou amor suficiente. 💗';$('collectContinue').disabled=false;area.querySelectorAll('button').forEach(x=>x.disabled=true)}else $('collectFeedback').textContent='Boa! Mais '+(5-caught)+' coraçãozinhos!';};area.appendChild(b)});
+}
+function initQuiz(){
+ $('quizContinue').classList.add('hidden');$('quizFeedback').textContent='';$('choices').innerHTML='';
+ const opts=[['Conversar, ouvir e tentar melhorar juntos 💗',true],['Fingir que nada aconteceu 😶',false],['Deixar o outro adivinhar tudo 🤔',false]];
+ opts.sort(()=>Math.random()-.5).forEach(([label,good])=>{let b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=()=>{if(quizDone)return;if(good){quizDone=true;points+=20;$('score').textContent=points;$('quizFeedback').textContent='Acertou! O amor também é aprender juntos. 💞';$('quizContinue').classList.remove('hidden');$('choices').querySelectorAll('button').forEach(x=>x.disabled=true)}else{$('quizFeedback').textContent='Hmm… tenta de novo, meu amor! 💕'}};$('choices').appendChild(b)});
+}
+function revealLetter(){$('letterWrap').classList.remove('hidden');startRain(90);setTimeout(()=>{$('letterWrap').scrollIntoView({behavior:'smooth',block:'start'})},150)}
+function startRain(count=30){const rain=$('rain');for(let i=0;i<count;i++){setTimeout(()=>{const h=document.createElement('span');h.className='fall';h.textContent=['💗','💖','💕','💘','❤️','💞','✨'][Math.floor(Math.random()*7)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*25)+'px';h.style.animationDuration=(3+Math.random()*4)+'s';rain.appendChild(h);setTimeout(()=>h.remove(),7500)},i*35)}}
+function extraRain(){startRain(120)}
+</script>
+</body>
+</html>
